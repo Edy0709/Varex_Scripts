@@ -20,11 +20,14 @@ What we measure, and why:
 import numpy as np
 import matplotlib.pyplot as plt
 from scipy import stats
+import sys
+sys.path.append(r'C:\XRD_API\API\xrd_api_v0_1\xrd_api_v0_1')
+from xrd_api import read_his
 
 # ----------------------------------------------------------------------
 # Settings you may want to change
 # ----------------------------------------------------------------------
-BIAS_FILE = "bias_frames.npy"   # path to your data (see load_frames below)
+BIAS_FILE = r"C:\Edy\02_11_2026_Dark\Dark3.his"   # path to your data (see load_frames below)
 HOT_SIGMA = 5.0                 # a pixel is "bad" if it is more than this many
                                 # sigma away from the typical pixel
 
@@ -39,7 +42,7 @@ def load_frames(path):
     only this function has to change (e.g. read FITS or TIFF files and
     stack them with np.stack). Everything else works on the 3D array.
     """
-    frames = np.load(path)
+    frames = read_his(path)[0]
     if frames.ndim != 3:
         raise ValueError(f"Expected 3D array (frame, y, x), got shape {frames.shape}")
     if frames.shape[0] < 2:
