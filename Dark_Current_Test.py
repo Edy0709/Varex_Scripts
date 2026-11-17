@@ -27,7 +27,7 @@ from xrd_api import read_his
 # ----------------------------------------------------------------------
 # Settings you may want to change
 # ----------------------------------------------------------------------
-BIAS_FILE = r"C:\Edy\02_11_2026_Dark\Dark3.his"   # path to your data (see load_frames below)
+BIAS_FILE = [r"C:\Edy\12_11_2026_Dark\Dark_Gain3_30fm_TermaliStabel.his", r"C:\Edy\12_11_2026_Dark\Dark_Gain3_30fm_TermaliStabel_2.his", r"C:\Edy\12_11_2026_Dark\Dark_Gain3_30fm_TermaliStabel_3.his", r"C:\Edy\12_11_2026_Dark\Dark_Gain3_30fm_TermaliStabel_4.his"]   # path to your data (see load_frames below)
 HOT_SIGMA = 5.0                 # a pixel is "bad" if it is more than this many
                                 # sigma away from the typical pixel
 
@@ -42,12 +42,31 @@ def load_frames(path):
     only this function has to change (e.g. read FITS or TIFF files and
     stack them with np.stack). Everything else works on the 3D array.
     """
-    frames = read_his(path)[0]
+    if isinstance(path, list):
+        paths = path
+    else:
+        paths = [path]
+
+    frames_list = []
+    for p in paths:
+        frames = read_his(p)[0]
+
+        # Validate each individual array
+        if frames.ndim != 3:
+            raise ValueError(f"Expected 3D array (frame, y, x), got shape {frames.shape}")
+
+        frames_list.append(frames)
+
+    # Stack all arrays along the frame axis (axis=0)
+    frames_total = np.vstack(frames_list)
+
+
+
     if frames.ndim != 3:
         raise ValueError(f"Expected 3D array (frame, y, x), got shape {frames.shape}")
     if frames.shape[0] < 2:
         raise ValueError("Need at least 2 frames to measure temporal noise")
-    return frames
+    return frames_total
 
 
 # ----------------------------------------------------------------------
@@ -193,6 +212,9 @@ def main():
     print(f"Raw value range: {frames.min()} to {frames.max()} ADU")
 
     master_bias, temporal_std = master_bias_and_temporal_std(frames)
+
+    # Check the max and min of the offset image(the bias frame)
+    print(f"Bias frame value range: {master_bias.min()} to {master_bias.max()} ADU")
 
     # --- 1. Offset -----------------------------------------------------
     offset = np.median(master_bias)
