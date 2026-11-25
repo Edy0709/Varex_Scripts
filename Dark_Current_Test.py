@@ -24,10 +24,14 @@ import sys
 sys.path.append(r'C:\XRD_API\API\xrd_api_v0_1\xrd_api_v0_1')
 from xrd_api import read_his
 
+
 # ----------------------------------------------------------------------
 # Settings you may want to change
 # ----------------------------------------------------------------------
 BIAS_FILE = [r"C:\Edy\12_11_2026_Dark\Dark_Gain3_30fm_TermaliStabel.his", r"C:\Edy\12_11_2026_Dark\Dark_Gain3_30fm_TermaliStabel_2.his", r"C:\Edy\12_11_2026_Dark\Dark_Gain3_30fm_TermaliStabel_3.his", r"C:\Edy\12_11_2026_Dark\Dark_Gain3_30fm_TermaliStabel_4.his"]   # path to your data (see load_frames below)
+BIAS_FILE = [r"C:\Edy\23_11_2026_Dark\30_Dark_Frames_Gain3.his", r"C:\Edy\23_11_2026_Dark\30_Dark_Frames_Gain3_2.his", r"C:\Edy\23_11_2026_Dark\30_Dark_Frames_Gain3_3.his"]   # path to your data (see load_frames below)
+BIAS_FILE = [r"C:\Edy\10_11_2026_Dark_Long_Exposer\Dark_Gain7_10fm.his"]   # path to your data (see load_frames below)
+
 HOT_SIGMA = 5.0                 # a pixel is "bad" if it is more than this many
                                 # sigma away from the typical pixel
 
